@@ -1,16 +1,23 @@
 ﻿using AbstractFactoryPattern;
+using AbstractFactoryPattern.Abstractfactory;
 using AbstractFactoryPattern.ConcreteFactory;
 
 internal class Program
 {
     private static void Main(string[] args)
     {
-        Console.WriteLine("=== Using PayPal ===");
-        var paypalProcessor = new PaymentPrecessor(new PaypalFactory());
-        paypalProcessor.MakePayments();
+        IPaymentGatewayFactory paypalFactory = new PaypalFactory();
+        var paypalCreditCardObject = paypalFactory.CreateCreditCardPayment();
+        var paypalUpiObject = paypalFactory.CreateUpiPayment();
 
-        Console.WriteLine("=== Using Stripe ===");
-        var stripeProcessor = new PaymentPrecessor(new StripeFactory());
-        stripeProcessor.MakePayments();
+        paypalCreditCardObject.ProcessPayment(200.00m);
+        paypalUpiObject.ProcessPayment(150.00m);
+
+        IPaymentGatewayFactory stripeFactory = new StripeFactory();
+        var stripeCreditCardObject = stripeFactory.CreateCreditCardPayment();
+        var stripeUpiObject = stripeFactory.CreateUpiPayment();
+
+        stripeCreditCardObject.ProcessPayment(300.00m);
+        stripeUpiObject.ProcessPayment(250.00m);
     }
 }
