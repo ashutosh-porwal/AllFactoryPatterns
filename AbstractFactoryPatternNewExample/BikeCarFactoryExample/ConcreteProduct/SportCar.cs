@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 
 namespace AbstractFactoryPatternNewExample.BikeCarFactoryExample.ConcreteProduct
 {
-    internal class NormalBike : IBike
+    internal class SportCar : ICar
     {
-        public void DisplayInfo(string name, int speed)
+        public void DisplayInfo(string Name, int speed)
         {
-            Console.WriteLine($"Bike Name: {name}, Speed: {speed} km/h");
+            Console.WriteLine($"Car Name: {Name}, Speed: {speed} km/h");
         }
     }
 }
